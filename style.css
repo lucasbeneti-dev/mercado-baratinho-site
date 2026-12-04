@@ -1,0 +1,576 @@
+/* ==========================================================
+   1. RESET E VARIÁVEIS
+   ========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primaria: #557a1f;
+    --primaria-hover: #436116;
+    --escura: #262626;
+    --escura-2: #3d3d3d;
+    --destaque: #a4c639;
+    --texto: #2d3748;
+    --texto-suave: #718096;
+    --fundo: #f5f6f1;
+    --branco: #ffffff;
+    --sombra: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /* compensa o header fixo */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* Acessibilidade: foco visível na navegação por Tab */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   2. HEADER / NAVBAR
+   ========================================================== */
+#topo {
+    background-color: var(--escura);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--branco);
+    font-size: 1.5rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--destaque);
+}
+
+.menu-lista {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.menu-lista li a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.menu-lista li a:hover {
+    color: var(--destaque);
+}
+
+.btn-destaque {
+    background-color: var(--primaria);
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.menu-lista li a.btn-destaque:hover {
+    background-color: var(--primaria-hover);
+    color: var(--branco);
+}
+
+/* ==========================================================
+   3. HERO
+   ========================================================== */
+.hero-container {
+    background: linear-gradient(135deg, var(--escura-2), var(--escura));
+    color: var(--branco);
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Brilho decorativo no canto */
+.hero-container::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -160px;
+    right: -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(164, 198, 57, 0.3), transparent 70%);
+}
+
+.hero-conteudo {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative; /* fica acima do brilho */
+}
+
+.tag-novidade {
+    display: inline-block;
+    background-color: rgba(164, 198, 57, 0.15);
+    color: var(--destaque);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.hero-conteudo h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.hero-conteudo p {
+    font-size: 1.1rem;
+    color: #ced6e0;
+    margin-bottom: 30px;
+}
+
+/* Barra de busca */
+.busca {
+    display: flex;
+    max-width: 460px;
+    margin: 0 auto 10px;
+    background: var(--branco);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.busca input {
+    flex: 1;
+    border: none;
+    padding: 13px 16px;
+    font-size: 1rem;
+    color: var(--texto);
+    outline: none;
+}
+
+.btn-busca {
+    background: var(--destaque);
+    border: none;
+    padding: 0 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1e1e1e;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-busca:hover {
+    background: #b8d94f;
+}
+
+/* Números do hero */
+.hero-numeros {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.hero-numeros div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-numeros strong {
+    font-size: 1.6rem;
+    color: var(--destaque);
+}
+
+.hero-numeros span {
+    font-size: 0.8rem;
+    color: #cbd5e0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================
+   4. SEÇÕES GENÉRICAS
+   ========================================================== */
+.secao {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--escura);
+    margin-bottom: 10px;
+}
+
+.subtitulo-secao {
+    text-align: center;
+    color: var(--texto-suave);
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* Ícone padrão reutilizado em vários cards */
+.card-icone {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================
+   5. CARDS DE CATEGORIA
+   ========================================================== */
+.card-categoria {
+    background: var(--branco);
+    border-radius: 12px;
+    padding: 28px 20px;
+    flex: 1 1 180px;
+    max-width: 260px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    border-bottom: 3px solid transparent;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card-categoria:hover {
+    transform: translateY(-6px);
+    border-bottom-color: var(--primaria);
+}
+
+.card-categoria .card-icone {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.card-categoria h3 {
+    color: var(--escura);
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.card-categoria p {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================
+   6. CARDS DE OFERTA
+   ========================================================== */
+.card-oferta {
+    position: relative;
+    background: var(--branco);
+    border-radius: 12px;
+    padding: 30px 25px 25px;
+    flex: 1 1 220px;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--primaria);
+    transition: transform 0.3s;
+}
+
+.card-oferta:hover {
+    transform: translateY(-8px);
+}
+
+.badge-desconto {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--destaque);
+    color: #1e1e1e;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.card-oferta h3 {
+    color: var(--escura);
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.preco-antigo {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    text-decoration: line-through;
+}
+
+.preco {
+    display: block;
+    color: var(--primaria);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.btn-card {
+    display: inline-block;
+    background: var(--primaria);
+    color: var(--branco);
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-card:hover {
+    background: var(--primaria-hover);
+    transform: scale(1.05);
+}
+
+/* ==========================================================
+   7. DIFERENCIAIS
+   ========================================================== */
+.diferenciais-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.diferencial {
+    flex: 1 1 260px;
+    max-width: 340px;
+    background: var(--branco);
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--destaque);
+}
+
+.diferencial .card-icone {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.diferencial h3 {
+    color: var(--escura);
+    margin-bottom: 8px;
+}
+
+.diferencial p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================
+   8. RODAPÉ / CONTATO
+   ========================================================== */
+#contato {
+    background: var(--escura);
+    color: var(--branco);
+    padding: 50px 20px 30px;
+    margin-top: 60px;
+}
+
+.footer-conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+.footer-col {
+    flex: 1 1 180px;
+}
+
+.footer-col h4 {
+    color: var(--destaque);
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.footer-col p,
+.footer-col li {
+    color: #cbd5e0;
+    font-size: 0.95rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 6px;
+}
+
+.footer-col a {
+    color: #cbd5e0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--destaque);
+}
+
+.footer-base {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.footer-base p {
+    font-size: 0.85rem;
+    color: #a0aec0;
+}
+
+.subtexto {
+    font-size: 0.8rem;
+    color: #718096;
+    margin-top: 8px;
+}
+
+/* ==========================================================
+   9. RESPONSIVIDADE
+   ========================================================== */
+@media (max-width: 720px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 20px;
+    }
+
+    .menu-lista {
+        gap: 14px;
+        justify-content: center;
+    }
+
+    .hero-container {
+        padding: 70px 20px;
+    }
+
+    .hero-conteudo p {
+        font-size: 1rem;
+    }
+
+    .hero-numeros {
+        gap: 24px;
+    }
+
+    .secao {
+        margin: 40px auto;
+    }
+
+    .titulo-secao {
+        font-size: 1.5rem;
+    }
+
+    .card-categoria,
+    .card-oferta,
+    .diferencial {
+        max-width: 100%;
+    }
+
+    #contato {
+        margin-top: 30px;
+        padding: 40px 20px 25px;
+    }
+
+    .footer-conteudo {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .busca {
+        flex-direction: column;
+        background: transparent;
+        gap: 10px;
+    }
+
+    .busca input,
+    .btn-busca {
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .btn-busca {
+        width: 100%;
+    }
+}
+/* ==========================================================
+   10. LOGO, CARRINHO E BUSCA (novidades)
+   ========================================================== */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+}
+
+.logo img {
+    margin-right: 8px;
+}
+
+.hero-logo {
+    display: block;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px var(--branco), 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.carrinho {
+    color: var(--branco);
+    font-weight: bold;
+}
+
+button.btn-card {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 400px) {
+    .logo { font-size: 1.2rem; }
+    .hero-logo { width: 140px; height: 140px; }
+}
+
+@media (max-width: 720px) {
+    html { scroll-padding-top: 150px; }
+}
